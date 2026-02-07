@@ -1,0 +1,85 @@
+:root {
+    --bg: linear-gradient(135deg, #667eea, #764ba2);
+    --card: rgba(255,255,255,0.2);
+    --text: #fff;
+}
+
+.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #fff;
+}
+
+body {
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 480px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.card {
+    background: var(--card);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.form, .filters {
+    background: var(--card);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background: #00c6ff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.download {
+    background: #00ffcc;
+    color: #000;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: var(--card);
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}

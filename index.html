@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Expense Tracker</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <header>
+        <h1>💸 Expense Tracker</h1>
+        <button onclick="toggleTheme()">🌙</button>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="card">Total ₹<span id="total">0</span></div>
+        <div class="card">Max ₹<span id="max">0</span></div>
+        <div class="card">Avg ₹<span id="avg">0</span></div>
+    </div>
+
+    <!-- Form -->
+    <div class="form">
+        <input id="title" placeholder="Expense name">
+        <input id="amount" type="number" placeholder="Amount">
+        <input id="date" type="date">
+        <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+        </select>
+        <button onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <select id="monthFilter" onchange="render()"></select>
+        <select id="categoryFilter" onchange="render()">
+            <option value="all">All Categories</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <!-- Download -->
+    <button class="download" onclick="downloadCSV()">⬇️ Download CSV</button>
+    <button class="download" onclick="downloadPDF()">📄 Download PDF</button>
+
+    <!-- List -->
+    <ul id="list"></ul>
+
+    <!-- Chart -->
+    <canvas id="chart"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
